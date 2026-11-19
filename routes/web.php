@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -127,8 +128,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/laporan', [LaporanController::class, 'index'])
         ->name('laporan.index');
 
-    Route::get('/aset/{id}/laporan', [LaporanController::class, 'asetPdf'])
-        ->name('aset.laporan');
+    // Cetak PDF berdasarkan ID Maintenance
+    Route::get('/laporan/maintenance/{id}/pdf', [LaporanController::class, 'maintenancePdf'])
+        ->name('laporan.maintenance.pdf');
 
 
     /*

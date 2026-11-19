@@ -16,11 +16,6 @@
                 Informasi profile pengguna.
             </p>
         </div>
-
-        <a href="{{ url('/dashboard') }}" class="profile-back-btn">
-            <i class="bi bi-arrow-left"></i>
-            <span>Kembali</span>
-        </a>
     </div>
 
     {{-- Notifikasi --}}

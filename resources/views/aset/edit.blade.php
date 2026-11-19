@@ -762,7 +762,7 @@
 
                 <a
                     href="{{ url('/aset/' . $aset->id) }}"
-                    class="btn asset-back-btn"
+                    class="btn btn-light border"
                 >
                     <i class="bi bi-arrow-left me-1"></i>
                     Kembali

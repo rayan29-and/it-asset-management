@@ -567,7 +567,7 @@
 
                 <a
                     href="{{ url('/maintenance') }}"
-                    class="btn btn-outline-secondary"
+                    class="btn btn-light border"
                 >
                     <i class="bi bi-arrow-left me-1"></i>
                     Kembali

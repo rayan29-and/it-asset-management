@@ -17,7 +17,7 @@
             </p>
         </div>
 
-        <a href="{{ route('profile.index') }}" class="settings-back-btn">
+        <a href="{{ route('profile.index') }}" class="btn btn-light border">
             <i class="bi bi-arrow-left"></i>
             <span>Kembali</span>
         </a>

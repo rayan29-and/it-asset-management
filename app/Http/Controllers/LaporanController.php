@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 use App\Models\Maintenance;
-use App\Models\Aset;
 
 use Barryvdh\DomPDF\Facade\Pdf;
 
@@ -60,11 +59,6 @@ class LaporanController extends Controller
         | FILTER 3
         | Tanggal mulai dan tanggal selesai diisi
         |--------------------------------------------------------------------------
-        |
-        | Maintenance harus:
-        | - Masuk pada/setelah tanggal mulai
-        | - Selesai pada/sebelum tanggal selesai
-        |
         */
 
         elseif ($tanggalMulai && $tanggalSelesai) {
@@ -95,32 +89,26 @@ class LaporanController extends Controller
         return view('laporan.index', compact('maintenance'));
     }
 
-    public function asetPdf($id)
+
+    /*
+    |--------------------------------------------------------------------------
+    | CETAK LAPORAN MAINTENANCE PDF
+    |--------------------------------------------------------------------------
+    */
+
+    public function maintenancePdf($id)
     {
-        // Hanya mengambil aset milik user yang sedang login
-        $aset = Aset::with([
-            'kategori',
-            'maintenance' => function ($query) {
-                $query->where('status', 'Proses')
-                    ->latest('tanggal_masuk');
-            }
-        ])
-            ->where('user_id', Auth::id())
+        // Mengambil data maintenance milik user yang sedang login
+        $maintenance = Maintenance::with('aset.kategori')
+            ->whereHas('aset', function ($query) {
+                $query->where('user_id', Auth::id());
+            })
             ->findOrFail($id);
 
-        // Hanya aset yang sedang Maintenance yang boleh dicetak
-        if ($aset->status !== 'Maintenance') {
-            abort(404);
-        }
+        // Mengambil data aset dari maintenance
+        $aset = $maintenance->aset;
 
-        // Ambil maintenance yang sedang Proses
-        $maintenance = $aset->maintenance->first();
-
-        // Jika tidak ada maintenance yang sedang Proses
-        if (!$maintenance) {
-            abort(404);
-        }
-
+        // Membuat laporan PDF
         $pdf = Pdf::loadView(
             'laporan.pdf-aset',
             compact('aset', 'maintenance')
@@ -128,8 +116,11 @@ class LaporanController extends Controller
 
         $pdf->setPaper('A4', 'portrait');
 
+        // Nama file PDF berdasarkan kode aset dan ID maintenance
         return $pdf->stream(
-            'Laporan-Maintenance-' . $aset->kode_aset . '.pdf'
+            'Laporan-Maintenance-' .
+            $aset->kode_aset . '-' .
+            $maintenance->id . '.pdf'
         );
     }
 }

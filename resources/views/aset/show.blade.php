@@ -502,7 +502,7 @@
         </div>
 
         <a href="{{ url('/aset') }}"
-           class="btn asset-back-btn">
+           class="btn btn-light border">
             <i class="bi bi-arrow-left me-1"></i>
             Kembali
         </a>

@@ -619,15 +619,15 @@
                 Belum terdapat data maintenance yang sesuai dengan pencarian atau filter.
             </div>
 
-            @if(request('search') || request('status'))
+                @if(request('search') || request('status'))
 
-                <a href="{{ url('/maintenance') }}"
-                   class="btn btn-light maintenance-empty-btn">
-                    <i class="bi bi-arrow-counterclockwise me-1"></i>
-                    Reset Filter
-                </a>
+                    <a href="{{ url('/maintenance') }}"
+                    class="btn btn-light maintenance-empty-btn">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i>
+                        Reset Filter
+                    </a>
 
-            @else
+                @else
 
                 <a href="{{ url('/maintenance/create') }}"
                    class="btn btn-primary maintenance-empty-btn">

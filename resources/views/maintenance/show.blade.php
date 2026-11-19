@@ -263,7 +263,7 @@
 <div class="detail-actions">
 
     <a href="{{ url('/maintenance') }}"
-       class="btn btn-outline-secondary detail-action-btn">
+       class="btn btn-light border detail-action-btn">
         <i class="bi bi-arrow-left me-1"></i>
         Kembali
     </a>

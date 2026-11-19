@@ -751,25 +751,6 @@
                                     </a>
 
 
-                                    {{-- CETAK LAPORAN --}}
-                                    @if ($item->status === 'Maintenance')
-
-                                        <a href="{{ route('aset.laporan', $item->id) }}"
-                                           class="btn btn-sm btn-outline-danger asset-action-btn"
-                                           title="Cetak Laporan"
-                                           target="_blank">
-
-                                            <i class="bi bi-file-earmark-pdf"></i>
-
-                                            <span class="d-none d-lg-inline">
-                                                Cetak
-                                            </span>
-
-                                        </a>
-
-                                    @endif
-
-
                                     {{-- HAPUS --}}
                                     <form action="{{ url('/aset/' . $item->id) }}"
                                           method="POST"

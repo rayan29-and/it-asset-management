@@ -222,6 +222,26 @@
         border: 1px solid #c7f0d9;
     }
 
+    .report-print-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #eff6ff;
+        color: #0d6efd;
+        border: 1px solid #dbeafe;
+        transition: all .2s ease;
+        text-decoration: none;
+    }
+
+    .report-print-btn:hover {
+        background: #dbeafe;
+        color: #084298;
+        transform: translateY(-1px);
+    }
+
     .report-delete-btn {
         width: 36px;
         height: 36px;
@@ -483,7 +503,7 @@
                             Status
                         </th>
 
-                        <th style="width: 90px;" class="text-center">
+                        <th style="width: 120px;" class="text-center">
                             Aksi
                         </th>
 
@@ -602,31 +622,46 @@
                                 @endif
 
                             </td>
-
-
-                            <!-- Aksi -->
+                            
+                            {{-- Aksi --}}
                             <td class="text-center">
 
-                                <form action="{{ url('/maintenance/' . $item->id) }}"
-                                      method="POST"
-                                      class="d-inline"
-                                      onsubmit="return confirm('Yakin ingin menghapus data maintenance ini?')">
+                                <div class="d-inline-flex align-items-center gap-2">
 
-                                    @csrf
-                                    @method('DELETE')
+                                    {{-- CETAK LAPORAN PDF --}}
+                                    <a href="{{ route('laporan.maintenance.pdf', $item->id) }}"
+                                    class="report-print-btn"
+                                    title="Cetak Laporan PDF"
+                                    target="_blank">
 
-                                    <button type="submit"
-                                            class="report-delete-btn"
-                                            title="Hapus data"
-                                            aria-label="Hapus data">
+                                        <i class="bi bi-file-earmark-pdf"></i>
 
-                                        <i class="bi bi-trash"></i>
+                                    </a>
 
-                                    </button>
+                                    {{-- HAPUS MAINTENANCE --}}
+                                    <form action="{{ url('/maintenance/' . $item->id) }}"
+                                        method="POST"
+                                        class="d-inline"
+                                        onsubmit="return confirm('Yakin ingin menghapus data maintenance ini?')">
 
-                                </form>
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                                class="report-delete-btn"
+                                                title="Hapus data"
+                                                aria-label="Hapus data">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                </div>
 
                             </td>
+
 
                         </tr>
 
