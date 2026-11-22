@@ -4,6 +4,8 @@
 
 @section('content')
 
+<link href="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/css/tom-select.css" rel="stylesheet">
+
 <style>
     .maintenance-form-header {
         margin-bottom: 24px;
@@ -184,6 +186,47 @@
     .asset-option-note {
         color: #9ca3af;
         font-size: 12px;
+    }
+
+    /* Searchable Dropdown Aset */
+    .ts-wrapper {
+        width: 100%;
+    }
+
+    .ts-control {
+        min-height: 44px !important;
+        border: 1px solid #dfe4ea !important;
+        border-radius: 10px !important;
+        padding: 10px 14px !important;
+        font-size: 14px !important;
+        color: #1f2937 !important;
+        box-shadow: none !important;
+    }
+
+    .ts-control input {
+        font-size: 14px !important;
+    }
+
+    .ts-wrapper.focus .ts-control {
+        border-color: #86b7fe !important;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.12) !important;
+    }
+
+    .ts-dropdown {
+        border: 1px solid #dfe4ea;
+        border-radius: 10px;
+        margin-top: 5px;
+        font-size: 14px;
+        overflow: hidden;
+    }
+
+    .ts-dropdown .option {
+        padding: 10px 14px;
+    }
+
+    .ts-dropdown .active {
+        background: #eaf2ff;
+        color: #0d6efd;
     }
 
     @media (max-width: 767.98px) {
@@ -589,9 +632,20 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
+
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 
+    // Searchable Dropdown Aset
+    new TomSelect('#aset_id', {
+        create: false,
+        placeholder: 'Ketik kode atau nama aset...',
+        searchField: ['text'],
+        maxOptions: 1000,
+        closeAfterSelect: true
+    });
+    
     const status = document.getElementById('status');
     const tanggalMasuk = document.getElementById('tanggal_masuk');
     const tanggalSelesai = document.getElementById('tanggal_selesai');
