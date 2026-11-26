@@ -19,6 +19,8 @@ use App\Models\Aset;
     'password',
     'profile_photo',
     'bio',
+    'role',
+    'status_akun',
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable

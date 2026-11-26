@@ -551,8 +551,7 @@
                 </div>
 
             </div>
-
-
+            
             <!-- MENU UTAMA -->
             <div class="menu-label">
                 MENU UTAMA
@@ -560,59 +559,72 @@
 
             <nav>
 
-                <!-- DASHBOARD -->
-                <a href="{{ url('/dashboard') }}"
-                   class="menu-link {{ request()->is('dashboard') ? 'active' : '' }}">
+                @if (auth()->user()->role === 'admin')
 
-                    <i class="bi bi-grid"></i>
+                    <!-- DASHBOARD ADMIN -->
+                    <a href="{{ route('admin.dashboard') }}"
+                    class="menu-link {{ request()->is('admin/dashboard') ? 'active' : '' }}">
 
-                    <span>Dashboard</span>
+                        <i class="bi bi-grid"></i>
+                        <span>Dashboard</span>
 
-                </a>
+                    </a>
 
+                    <!-- MENU ADMIN LAINNYA AKAN DITAMBAHKAN -->
+                    <a href="{{ route('admin.pengguna.index') }}"
+                        class="menu-link {{ request()->is('admin/pengguna*') ? 'active' : '' }}">
+                        <i class="bi bi-people"></i>
+                        <span>Kelola Pengguna</span>
+                    </a>
 
-                <!-- DATA ASET -->
-                <a href="{{ url('/aset') }}"
-                   class="menu-link {{ request()->is('aset*') ? 'active' : '' }}">
+                @else
 
-                    <i class="bi bi-laptop"></i>
+                    <!-- DASHBOARD IT SUPPORT -->
+                    <a href="{{ url('/dashboard') }}"
+                    class="menu-link {{ request()->is('dashboard') ? 'active' : '' }}">
 
-                    <span>Data Aset</span>
+                        <i class="bi bi-grid"></i>
+                        <span>Dashboard</span>
 
-                </a>
+                    </a>
 
+                    <!-- DATA ASET -->
+                    <a href="{{ url('/aset') }}"
+                    class="menu-link {{ request()->is('aset*') ? 'active' : '' }}">
 
-                <!-- MAINTENANCE -->
-                <a href="{{ url('/maintenance') }}"
-                   class="menu-link {{ request()->is('maintenance*') ? 'active' : '' }}">
+                        <i class="bi bi-laptop"></i>
+                        <span>Data Aset</span>
 
-                    <i class="bi bi-tools"></i>
+                    </a>
 
-                    <span>Maintenance</span>
+                    <!-- MAINTENANCE -->
+                    <a href="{{ url('/maintenance') }}"
+                    class="menu-link {{ request()->is('maintenance*') ? 'active' : '' }}">
 
-                </a>
+                        <i class="bi bi-tools"></i>
+                        <span>Maintenance</span>
 
+                    </a>
 
-                <!-- KATEGORI -->
-                <a href="{{ url('/kategori-aset') }}"
-                   class="menu-link {{ request()->is('kategori-aset*') ? 'active' : '' }}">
+                    <!-- KATEGORI ASET -->
+                    <a href="{{ url('/kategori-aset') }}"
+                    class="menu-link {{ request()->is('kategori-aset*') ? 'active' : '' }}">
 
-                    <i class="bi bi-folder"></i>
+                        <i class="bi bi-folder"></i>
+                        <span>Kategori Aset</span>
 
-                    <span>Kategori Aset</span>
+                    </a>
 
-                </a>
+                    <!-- LAPORAN -->
+                    <a href="{{ route('laporan.index') }}"
+                    class="menu-link {{ request()->is('laporan*') ? 'active' : '' }}">
 
+                        <i class="bi bi-bar-chart"></i>
+                        <span>Laporan</span>
 
-                <!-- LAPORAN -->
-                <a href="{{ route('laporan.index') }}"
-                   class="menu-link {{ request()->is('laporan*') ? 'active' : '' }}">
+                    </a>
 
-                    <i class="bi bi-bar-chart"></i>
-
-                    <span>Laporan</span>
-
-                </a>
+                @endif
 
             </nav>
 

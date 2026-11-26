@@ -681,19 +681,6 @@
 
             </form>
 
-
-            <!-- REGISTER -->
-            <div class="register-text">
-
-                Belum mempunyai akun?
-
-                <a href="{{ url('/register') }}">
-                    Buat Akun
-                </a>
-
-            </div>
-
-
             <!-- COPYRIGHT -->
             <div class="copyright">
                 © {{ date('Y') }} IT Asset Management

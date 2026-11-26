@@ -158,6 +158,16 @@ class ProfileController extends Controller
 
     public function deleteAccount(Request $request)
     {
+
+        $user = Auth::user();
+
+        if ($user->role === 'admin') {
+            return back()->with(
+                'error',
+                'Akun Admin utama tidak dapat dihapus.'
+            );
+        }
+        
         $user = Auth::user();
 
         DB::transaction(function () use ($user) {

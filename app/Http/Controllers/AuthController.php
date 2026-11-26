@@ -60,6 +60,7 @@ class AuthController extends Controller
         );
     }
 
+    
     public function login(Request $request)
     {
         $request->validate(
@@ -83,12 +84,31 @@ class AuthController extends Controller
             ])->withInput();
         }
 
+        // Memeriksa status akun
+        if ($user->status_akun !== 'aktif') {
+            return back()->withErrors([
+                'login' => 'Akun Anda sedang dinonaktifkan. Hubungi Admin.',
+            ])->withInput();
+        }
+
+        // Memeriksa role pengguna
+        if (!in_array($user->role, ['admin', 'it_support'])) {
+            return back()->withErrors([
+                'login' => 'Akun tidak memiliki hak akses aplikasi.',
+            ])->withInput();
+        }
+
         Auth::login($user);
 
         $request->session()->regenerate();
 
+        if ($user->role === 'admin') {
+            return redirect()->route('admin.dashboard');
+        }
+
         return redirect('/dashboard');
     }
+
 
     public function logout()
     {
